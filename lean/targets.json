@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015631-9823-ArcherLaudoneRationalFixedAvoiderGeneratingFunctions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pattern $\\sigma\\in\\{231,312\\}$ and every integer $k>2$, the ordinary generating function\n$$\nF_\\sigma^k(x)=\\sum_{n\\ge 0}\\#\\{\\pi\\in S_n:\\pi\\text{ avoids }\\sigma,\\ \\theta^k(\\pi)=\\pi\\}\\,x^n\n$$\nis rational. Equivalently, for each such pair $(\\sigma,k)$ there exist polynomials $P,Q\\in\\mathbb{Q}[x]$ with $Q(0)\\ne 0$ and $Q(x)F_\\sigma^k(x)=P(x)$ in $\\mathbb{Q}[[x]]$.",
+          "title": "Archer–Laudone conjecture on rational generating functions for fixed pattern avoiders",
+          "value": "The conjecture asks whether, for each iteration count in scope, a finite linear recurrence eventually governs the numbers of fixed avoiders as permutation size grows. The recurrence may depend on the pattern and the iteration count."
+        },
+        "zh": {
+          "statement": "对每个模式 $\\sigma\\in\\{231,312\\}$ 和每个整数 $k>2$，普通生成函数\n$$\nF_\\sigma^k(x)=\\sum_{n\\ge 0}\\#\\{\\pi\\in S_n:\\pi\\text{ 规避 }\\sigma,\\ \\theta^k(\\pi)=\\pi\\}\\,x^n\n$$\n都是有理函数。等价地，对每一对这样的 $(\\sigma,k)$，存在多项式 $P,Q\\in\\mathbb{Q}[x]$，使得 $Q(0)\\ne 0$ 且 $Q(x)F_\\sigma^k(x)=P(x)$ 在 $\\mathbb{Q}[[x]]$ 中成立。",
+          "title": "Archer–Laudone 关于迭代固定的模式规避排列生成函数有理性的猜想",
+          "value": "这个猜想问的是，对范围内每个迭代次数，随着排列长度增长，固定且规避给定模式的排列数是否最终满足一个有限阶常系数线性递推。递推可以依赖模式和迭代次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 5, page 19, opening assertion of Conjecture 5.6, read with the preceding paragraph. Definitions on page 2 in Section 2 and page 15 at the beginning of Section 5.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone proposed the general rationality conjecture in the first version of their paper in 2024.",
+        "revision": "bbe4e717b16f95b2d9247d216a2e151da6b754c4",
+        "sha256": "04e0ca0e2028400faf62dd7f6581af0202f8f0bebbd3d483b4cf42b150d01796"
+      },
+      "state": "preparing",
+      "target_digest": "f71fad2b3f542cfe6996572c6d50fa996e2468043ee6e1740a9c5704227ec1e9"
+    }
+  }
 }
