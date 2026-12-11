@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Iteration three is included and iteration two is outside the scope of the conjecture on page 19.",
+      "clause": "pattern-and-iterate-scope",
+      "conclusion": "The rationality conclusion must hold for each of the two patterns at every admitted iteration count.",
+      "definitions": "The lists with entries two, three, one and three, one, two encode the one-line patterns named in the paper.",
+      "dependencies": "The binders use natural numbers and finite list equality. The two scopes come from page 19 of the fixed source.",
+      "hypotheses": "The preceding paragraph of Section 5 requires an iteration count strictly greater than two, so its integer counts coincide with the admitted naturals.",
+      "nonvacuity": "The two explicit pattern words satisfy the disjunction, and every natural iteration count from three onward satisfies the strict bound.",
+      "quantifiers": "The universal pattern binder is restricted to the two lists by a disjunction, followed by a universal natural iteration count.",
+      "scope_and_credit": "This is the scope of the general rationality statement posed by Archer and Laudone, encompassing both patterns and all the stated iterates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one permutation of the empty list, and at size one the universe consists of the singleton identity.",
+      "clause": "permutation-domain",
+      "conclusion": "The filter is applied to all and only the length-index permutations described in the manuscript and Section 2.",
+      "definitions": "The range starting at one with length equal to the index gives the initial interval. Its permutations are the one-line words for the symmetric group.",
+      "dependencies": "The correspondence uses the Mathlib list enumeration on a list of distinct natural labels and the symmetric group definition on page 2.",
+      "hypotheses": "The underlying range has distinct labels, so permuting this list enumerates each valid word once.",
+      "nonvacuity": "The increasing word belongs to the permutation universe at every size, including the empty word in degree zero.",
+      "quantifiers": "The size runs over every natural coefficient index of the formal series, with the permutation universe determined by that index.",
+      "scope_and_credit": "The initial interval follows the explicit definition of the symmetric group in the authors’ preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes zero, one and two there is no strictly increasing triple, so every permutation of such a size passes this test.",
+      "clause": "classical-pattern-avoidance",
+      "conclusion": "Negating the existence of an ordered triple with the required entry order expresses classical avoidance of the chosen pattern.",
+      "definitions": "For pattern 231 the third entry is below the first, which is below the second. For pattern 312 the second is below the third, which is below the first.",
+      "dependencies": "This clause uses the relative-order definition from Section 2 and decidability of comparisons and list equality on natural numbers.",
+      "hypotheses": "The chosen word is a permutation and the outer pattern restriction selects one comparison branch. Every position lookup is in bounds.",
+      "nonvacuity": "Increasing permutations avoid both patterns. A word equal to either named pattern at size three fails the test for that pattern.",
+      "quantifiers": "The three Boolean searches range over all positions, and the index conditions select all strictly increasing triples.",
+      "scope_and_credit": "Archer and Laudone define classical subsequence avoidance on page 2, and Section 5 applies it to the starting permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton cycle contributes its root with an empty tail, and the empty word maps to itself because the root scan is empty.",
+      "clause": "fundamental-bijection",
+      "conclusion": "The contributing cycles appear in increasing order of their maxima, and concatenation yields the forward fundamental bijection defined on page 2.",
+      "definitions": "The successor is the image under the input one-line permutation. A cycle contributes its root and subsequent labels precisely at its largest label.",
+      "dependencies": "This clause uses forward function iteration and list concatenation. Its mathematical source is the standard cycle notation and parenthesis deletion in Section 2.",
+      "hypotheses": "On the enumerated domain every successor is an in-range label. The cycle length is bounded by the word length.",
+      "nonvacuity": "The largest element of each nonempty cycle passes the test, so every label is preserved in the transformed permutation.",
+      "quantifiers": "The scan visits every label in increasing order. The forward iterates from a label run through its cycle before the first return.",
+      "scope_and_credit": "The convention follows Archer and Laudone’s definition of the forward map, for which the paper cites Stanley, page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A permutation fixed by one application is counted at all admissible exponents if it also avoids the chosen pattern.",
+      "clause": "iterated-fixedness",
+      "conclusion": "Equality with the starting word is fixedness under the group action at the specified exponent. It admits precisely the periods dividing that exponent.",
+      "definitions": "Function iteration applies the forward map the specified number of times, and list equality compares its final image with the starting word.",
+      "dependencies": "The group action and fixedness definition are at the start of Section 5. The target uses the forward bijection from Section 2.",
+      "hypotheses": "The starting word must pass the avoidance test and the equality test. Every iterate is a permutation of the same label set.",
+      "nonvacuity": "The identity permutation in each size satisfies both tests for either pattern and every admitted exponent.",
+      "quantifiers": "One selected iteration count is applied separately to each permutation being tested for membership in a coefficient.",
+      "scope_and_credit": "Section 5 counts fixed avoiders. The orbit-prefix avoidance question studied separately in Section 4 uses a different membership condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero contributes one from the empty permutation, which both avoids and is fixed by the forward map.",
+      "clause": "ordinary-generating-series",
+      "conclusion": "The series therefore has the authors’ ordinary fixed-avoider counts in every degree, with no factorial normalization.",
+      "definitions": "PowerSeries.mk takes the filtered permutation count cast to the rationals as its coefficient function.",
+      "dependencies": "The coefficient construction uses the Mathlib power series constructor and list length. Page 15 defines the same ordinary series using finite cardinalities.",
+      "hypotheses": "A permutation contributes once exactly when it passes classical avoidance of the chosen pattern and equality after the chosen iterate.",
+      "nonvacuity": "In every degree the increasing permutation is a counted witness, so the formal series is nonzero.",
+      "quantifiers": "Every natural size supplies the coefficient of the same degree for the selected pattern and exponent.",
+      "scope_and_credit": "The meaning of the series is from the authors’ Section 5 definition and is used in the opening assertion of Conjecture 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant nonzero denominator is allowed. The coefficient identity in degree zero requires the numerator and denominator to have the same constant term.",
+      "clause": "rationality",
+      "conclusion": "A unit denominator allows division to recover the rational expansion. Conversely, a rational function regular at zero can be written with a denominator nonzero there and yields this product identity.",
+      "definitions": "The coefficient maps embed the numerator and denominator as formal series. A nonzero constant coefficient makes the denominator a unit over the rationals.",
+      "dependencies": "This equivalence uses the unit criterion for formal series over a field and the polynomial coefficient embedding, with no dependence on a proof for a specific iterate.",
+      "hypotheses": "The displayed product identity is in rational formal power series. Its only denominator restriction is a nonzero constant coefficient.",
+      "nonvacuity": "The zero denominator cannot witness rationality. The empty permutation forces the ordinary series to have constant coefficient one.",
+      "quantifiers": "The two polynomial witnesses are existentially quantified inside the binders for the chosen pattern and iteration count.",
+      "scope_and_credit": "Archer and Laudone assert rationality in the opening sentence on page 19. Their following examples prescribe specific denominators for the third, fourth and fifth iterates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84f7c95fb3498d19f3344221319dcf15f9e6697b34609688f5f3e75b60b44577",
+  "repository": "lean4human/L4H-20261211-015631-9823-ArcherLaudoneRationalFixedAvoiderGeneratingFunctions",
+  "reviewer_operation": "site-review-4tMSjZn5azgRlnjBHCwp_dcJVkig7l3CAcze7NQcVxQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the preceding paragraph and opening sentence of Conjecture 5.6 on page 19 together with the definitions on pages 2 and 15. The anchored clauses cover both named patterns, all iteration counts greater than two, the whole permutation domain, classical avoidance, the forward cycle-to-word map, fixedness of the starting word, every coefficient from degree zero, and the rationality conclusion with witnesses chosen for each pair. The authors introduce the next three equations as examples of conjectured generating functions. The first of those equations is already registered as the separate third-iterate problem.",
+  "source_digest": "04e0ca0e2028400faf62dd7f6581af0202f8f0bebbd3d483b4cf42b150d01796",
+  "target_id": "proposition"
+}

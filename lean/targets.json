@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，对范围内每个迭代次数，随着排列长度增长，固定且规避给定模式的排列数是否最终满足一个有限阶常系数线性递推。递推可以依赖模式和迭代次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation supplies one constant coefficient. A word shorter than three avoids either pattern because it has no ordered triple of positions. Iteration three is the first included exponent, and equality after iteration includes every period dividing the exponent.",
+        "correspondence": {
+          "conclusion": "For each permitted pair, the resulting formal power series over the rationals is the expansion at zero of a rational function. The numerator and denominator may depend on both parameters.",
+          "correspondence": "Permutation lists enumerate the initial interval without repetition. Increasing positions detect the two classical patterns, and the permutation cycles give the forward map. The two Boolean tests select exactly the desired coefficients, and the polynomial product identity with a unit denominator expresses rationality.",
+          "definitions": "Section 2 defines permutations of the initial interval, classical avoidance through relative order in a subsequence, and the forward fundamental bijection by reading maximum-first cycles in increasing order of their maxima. Section 5 defines fixed avoiders and their ordinary generating function.",
+          "hypotheses": "Choose either designated pattern and any integer iteration count greater than two. For each size the counted permutation must avoid the chosen pattern and equal its image under that many applications of the fundamental bijection.",
+          "reviewer": "site-review-4tMSjZn5azgRlnjBHCwp_dcJVkig7l3CAcze7NQcVxQ",
+          "scope": "The frozen proposition represents the opening assertion of Conjecture 5.6. The three displayed formulas that follow make additional claims about specific iterates. The first displayed formula already has its own permanent Lean4Human problem.",
+          "source_statement": "The preceding paragraph on page 19 scopes Conjecture 5.6 to iterates greater than two. Its opening sentence asserts rationality for each of the patterns 231 and 312."
+        },
+        "dependencies": "The mathematical definitions come from Sections 2 and 5 of the fixed original paper. Target.lean imports Mathlib for list operations, rational polynomials and formal power series. The fixed third-iterate theorem supplies related context for one exponent.",
+        "domains": "Pattern words encode the two permutations of length three named by the authors. Sizes are all natural numbers. The positive integers greater than two are exactly the natural iteration counts accepted by the target. Polynomial and power series coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "7795cb2c324e011fe0c66091c02e112734a55fded482ab8abf8aa8b568834f39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84f7c95fb3498d19f3344221319dcf15f9e6697b34609688f5f3e75b60b44577"
+        },
+        "nonvacuity": "Both patterns and iteration three are admitted. The increasing permutation of each size is fixed by the fundamental bijection and avoids both patterns, so the counted class is nonempty in every degree. The denominator condition prevents a trivial zero-product witness.",
+        "preparer": "site-publication-bbe4e717b16f95b2d9247d216a2e151da6b754c4",
+        "reviewer": "site-review-4tMSjZn5azgRlnjBHCwp_dcJVkig7l3CAcze7NQcVxQ",
+        "source_sha256": "04e0ca0e2028400faf62dd7f6581af0202f8f0bebbd3d483b4cf42b150d01796",
+        "target_digest": "f71fad2b3f542cfe6996572c6d50fa996e2468043ee6e1740a9c5704227ec1e9"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "bbe4e717b16f95b2d9247d216a2e151da6b754c4",
         "sha256": "04e0ca0e2028400faf62dd7f6581af0202f8f0bebbd3d483b4cf42b150d01796"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f71fad2b3f542cfe6996572c6d50fa996e2468043ee6e1740a9c5704227ec1e9"
     }
   }
