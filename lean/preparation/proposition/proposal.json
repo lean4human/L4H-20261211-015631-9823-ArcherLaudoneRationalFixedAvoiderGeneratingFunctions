@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pattern $\\sigma\\in\\{231,312\\}$ and every integer $k>2$",
+      "id": "pattern-and-iterate-scope",
+      "lean_fragment": "∀ pattern : List ℕ, (pattern = [2, 3, 1] ∨ pattern = [3, 1, 2]) →\n    ∀ k : ℕ, 2 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the permutations of $\\{1,\\ldots,n\\}$, with one empty permutation at $n=0$.",
+      "id": "permutation-domain",
+      "lean_fragment": "(((List.range' 1 n).permutations'.filter fun word =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $\\pi$ avoids a pattern $\\sigma$ if no three entries $\\pi_{i_1},\\pi_{i_2},\\pi_{i_3}$ with $i_1<i_2<i_3$ are in the same relative order as $\\sigma$.",
+      "id": "classical-pattern-avoidance",
+      "lean_fragment": "let avoids : List ℕ → List ℕ → Bool := fun pattern word =>\n    let positions := List.range word.length\n    !(positions.any fun i =>\n      positions.any fun j =>\n        positions.any fun l =>\n          let first := word.getD i 0\n          let second := word.getD j 0\n          let third := word.getD l 0\n          decide (i < j ∧ j < l ∧\n            ((pattern = [2, 3, 1] ∧ third < first ∧ first < second) ∨\n              (pattern = [3, 1, 2] ∧ second < third ∧ third < first))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fundamental bijection $\\theta$ writes each cycle of $\\pi$ with its largest entry first, orders the cycles by increasing largest entry, and concatenates the entries to obtain a new one-line permutation.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "let theta : List ℕ → List ℕ := fun word =>\n    let successor : ℕ → ℕ := fun value => word.getD (value - 1) 0\n    (List.range word.length).flatMap fun index =>\n      let root := index + 1\n      let rest := ((List.range word.length).map fun step =>\n        iterate successor (step + 1) root).takeWhile (fun value => value != root)\n      if rest.all (fun value => decide (value < root)) then root :: rest else []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $\\theta^k$ denotes $k$ successive applications of $\\theta$.",
+      "id": "iteration-semantics",
+      "lean_fragment": "let iterate {α : Type} (f : α → α) (steps : ℕ) (start : α) : α :=\n    Nat.rec (motive := fun _ => α) start (fun _ previous => f previous) steps",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $\\theta^k(\\pi)=\\pi$ allows any least period dividing $k$. The avoidance condition is on the starting permutation $\\pi$.",
+      "id": "iterated-fixedness",
+      "lean_fragment": "avoids pattern word && decide (iterate theta k word = word)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_\\sigma^k(x)=\\sum_{n\\ge 0}\\#\\{\\pi\\in S_n:\\pi\\text{ avoids }\\sigma,\\ \\theta^k(\\pi)=\\pi\\}\\,x^n\n$$",
+      "id": "ordinary-generating-series",
+      "lean_fragment": "let series : List ℕ → ℕ → PowerSeries ℚ := fun pattern k =>\n    PowerSeries.mk fun n =>\n      (((List.range' 1 n).permutations'.filter fun word =>\n        avoids pattern word && decide (iterate theta k word = word)).length : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is rational. Equivalently, for each such pair $(\\sigma,k)$ there exist polynomials $P,Q\\in\\mathbb{Q}[x]$ with $Q(0)\\ne 0$ and $Q(x)F_\\sigma^k(x)=P(x)$ in $\\mathbb{Q}[[x]]$.",
+      "id": "rationality",
+      "lean_fragment": "∃ numerator denominator : Polynomial ℚ,\n        denominator.coeff 0 ≠ 0 ∧\n          PowerSeries.mk (fun n => denominator.coeff n) * series pattern k =\n            PowerSeries.mk (fun n => numerator.coeff n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-892f546ca8e4257097079ffc1a5f3b8dd85329ac",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the coefficient as a count of permutations that avoid the chosen pattern and return after the chosen number of steps. Rationality is stated as a polynomial numerator obtained by multiplying the series by a polynomial with nonzero constant term.",
+      "credit": "Kassie Archer and Robert P. Laudone posed the general rationality claim in the opening sentence of the conjecture on rationality in the first arXiv version of their 2024 paper. The three explicit formulas that follow are separate claims of those authors.",
+      "motivation": "The fixed-avoider counts retain information about the permutation and its orbit under the fundamental bijection. The conjecture asks if a finite linear recurrence with constant rational coefficients eventually describes these counts as length grows, separately for each pattern and iterate.",
+      "statement": "For every pattern $\\sigma\\in\\{231,312\\}$ and every integer $k>2$, the ordinary generating function\n$$\nF_\\sigma^k(x)=\\sum_{n\\ge 0}\\#\\{\\pi\\in S_n:\\pi\\text{ avoids }\\sigma,\\ \\theta^k(\\pi)=\\pi\\}\\,x^n\n$$\nis rational. Equivalently, for each such pair $(\\sigma,k)$ there exist polynomials $P,Q\\in\\mathbb{Q}[x]$ with $Q(0)\\ne 0$ and $Q(x)F_\\sigma^k(x)=P(x)$ in $\\mathbb{Q}[[x]]$.",
+      "title": "Archer–Laudone conjecture on rational generating functions for fixed pattern avoiders"
+    },
+    "zh": {
+      "contribution": "形式化将每一项系数定义为规避指定模式且在指定迭代次数后返回自身的排列数。生成函数有理性以两个有理系数多项式表达。生成函数乘以常数项非零的分母多项式后等于分子多项式。",
+      "credit": "Kassie Archer 和 Robert P. Laudone 在二〇二四年发表的论文预印本第一版中提出一般有理性猜想。原文在第五节第十九页，随后列出作者对三个具体迭代次数提出的独立公式。",
+      "motivation": "计数同时取决于原排列的模式规避性和基本双射的迭代轨道。猜想询问，对每一种指定模式及迭代次数，随排列长度变化的计数是否最终遵循有限阶有理常系数线性递推。",
+      "statement": "对每个模式 $\\sigma\\in\\{231,312\\}$ 和每个整数 $k>2$，普通生成函数\n$$\nF_\\sigma^k(x)=\\sum_{n\\ge 0}\\#\\{\\pi\\in S_n:\\pi\\text{ 规避 }\\sigma,\\ \\theta^k(\\pi)=\\pi\\}\\,x^n\n$$\n都是有理函数。等价地，对每一对这样的 $(\\sigma,k)$，存在多项式 $P,Q\\in\\mathbb{Q}[x]$，使得 $Q(0)\\ne 0$ 且 $Q(x)F_\\sigma^k(x)=P(x)$ 在 $\\mathbb{Q}[[x]]$ 中成立。",
+      "title": "Archer–Laudone 关于迭代固定的模式规避排列生成函数有理性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015631-9823-ArcherLaudoneRationalFixedAvoiderGeneratingFunctions",
+  "review_scope": {
+    "boundary_cases": "The empty permutation is unique, avoids each pattern and is fixed by all iterates. The first admissible iterate is three, and a least period dividing the chosen iterate meets the return condition.",
+    "correspondence": {
+      "conclusion": "For each eligible pattern and iterate there is a rational polynomial denominator with nonzero constant term whose product with the enumerating formal series is a rational polynomial.",
+      "correspondence": "The list enumeration, order comparisons, canonical cycle words, finite iteration and equality filter match the source definitions. Coefficients implement the ordinary length grading, and the polynomial product expresses rationality at the origin.",
+      "definitions": "Section Two defines classical pattern avoidance and the fundamental bijection. The opening of Section Five defines return under the iterated action, the fixed-avoider sets, and their ordinary generating series.",
+      "hypotheses": "The separate universal quantifiers cover the two named patterns and all integer iterates greater than two, represented faithfully by natural numbers with the same bound.",
+      "reviewer": "site-review-apTI-CyNY9IEEm_ASNiCyjkyChCX_AKe3dOyUW_j3Hk",
+      "scope": "The proof obligation is the first sentence of Conjecture 5.6 under its immediately preceding bound. The third-, fourth- and fifth-iterate explicit identities are separate original subquestions.",
+      "source_statement": "The paragraph before Conjecture 5.6 sets the iterate bound above two. The first sentence of the conjecture asks for rationality for each of the two patterns."
+    },
+    "dependencies": "The target imports Mathlib and defines iteration, the bijection, avoidance and the enumeration locally. The paper definitions appear on pages two and fifteen and the original question on page nineteen.",
+    "domains": "Permutations at length n use distinct labels from one through n. The nonnegative length grades a formal power series over the rationals. The numerator and denominator are rational polynomials.",
+    "nonvacuity": "The two pattern literals meet the pattern hypothesis, and every integer from three onward meets the iterate hypothesis. The identity permutation contributes to each coefficient, and the nonzero constant condition prevents a trivial zero denominator.",
+    "preparer": "site-publication-892f546ca8e4257097079ffc1a5f3b8dd85329ac",
+    "reviewer": "site-review-apTI-CyNY9IEEm_ASNiCyjkyChCX_AKe3dOyUW_j3Hk",
+    "source_sha256": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774",
+    "target_digest": "b3572cbf5a5d37297da702f68bd8fed58a4ae3a59d2d85ef40005b59692508a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "Section 5, page 19, opening assertion of Conjecture 5.6, read with the preceding paragraph. Definitions on page 2 in Section 2 and page 15 at the beginning of Section 5.",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone proposed the general rationality conjecture in the first version of their paper in 2024.",
+    "revision": "892f546ca8e4257097079ffc1a5f3b8dd85329ac",
+    "sha256": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774"
+  },
+  "source_digest": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774",
+  "sources": {
+    "README.md": {
+      "sha256": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let iterate {α : Type} (f : α → α) (steps : ℕ) (start : α) : α :=\n    Nat.rec (motive := fun _ => α) start (fun _ previous => f previous) steps\n  let theta : List ℕ → List ℕ := fun word =>\n    let successor : ℕ → ℕ := fun value => word.getD (value - 1) 0\n    (List.range word.length).flatMap fun index =>\n      let root := index + 1\n      let rest := ((List.range word.length).map fun step =>\n        iterate successor (step + 1) root).takeWhile (fun value => value != root)\n      if rest.all (fun value => decide (value < root)) then root :: rest else []\n  let avoids : List ℕ → List ℕ → Bool := fun pattern word =>\n    let positions := List.range word.length\n    !(positions.any fun i =>\n      positions.any fun j =>\n        positions.any fun l =>\n          let first := word.getD i 0\n          let second := word.getD j 0\n          let third := word.getD l 0\n          decide (i < j ∧ j < l ∧\n            ((pattern = [2, 3, 1] ∧ third < first ∧ first < second) ∨\n              (pattern = [3, 1, 2] ∧ second < third ∧ third < first))))\n  let series : List ℕ → ℕ → PowerSeries ℚ := fun pattern k =>\n    PowerSeries.mk fun n =>\n      (((List.range' 1 n).permutations'.filter fun word =>\n        avoids pattern word && decide (iterate theta k word = word)).length : ℚ)\n  ∀ pattern : List ℕ, (pattern = [2, 3, 1] ∨ pattern = [3, 1, 2]) →\n    ∀ k : ℕ, 2 < k →\n      ∃ numerator denominator : Polynomial ℚ,\n        denominator.coeff 0 ≠ 0 ∧\n          PowerSeries.mk (fun n => denominator.coeff n) * series pattern k =\n            PowerSeries.mk (fun n => numerator.coeff n)\n",
+    "state": "preparing",
+    "target_digest": "b3572cbf5a5d37297da702f68bd8fed58a4ae3a59d2d85ef40005b59692508a6"
+  },
+  "target_id": "proposition"
+}

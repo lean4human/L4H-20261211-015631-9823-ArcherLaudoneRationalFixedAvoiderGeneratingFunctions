@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible iterate is three. Theorems for the first and second iterates lie outside the stated interval.",
+      "clause": "pattern-and-iterate-scope",
+      "conclusion": "Each admitted pattern and iterate receives its own rationality witnesses under the two outer quantifiers.",
+      "definitions": "The list literals encode the three ranks in their given order. Natural numbers represent the integer exponents in this positive range.",
+      "dependencies": "The scope comes from the paragraph immediately before Conjecture 5.6 and the opening sentence on page nineteen.",
+      "hypotheses": "The disjunction admits exactly the lists of ranks named in the source. The bound is strict in both the paragraph and the Lean implication.",
+      "nonvacuity": "Both pattern hypotheses are realized by literal lists, and every natural number from three onward satisfies the numerical hypothesis.",
+      "quantifiers": "The two outer universals range over each of the two admissible patterns and every iterate strictly greater than two.",
+      "scope_and_credit": "Kassie Archer and Robert P. Laudone proposed the general rationality claim for both patterns in their first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the range is empty and its sole permutation is the empty word. The filter retains it and the constant coefficient is one.",
+      "clause": "permutation-domain",
+      "conclusion": "The filtered length counts eligible permutations once each because the input labels are distinct and every ordering occurs once.",
+      "definitions": "The range starts at one and contains exactly as many distinct labels as the coefficient index. Its list permutations encode the one-line notation.",
+      "dependencies": "This domain follows the definition of the symmetric group on page two and the nonnegative series indices on page fifteen.",
+      "hypotheses": "The index is a natural number supplied by the power-series coefficient constructor. List permutations enforce the permutation condition.",
+      "nonvacuity": "For every length the identity is available in the enumeration and survives both filters for these two patterns.",
+      "quantifiers": "Each coefficient uses all permutations of the indicated length before the avoidance and fixedness filter is applied.",
+      "scope_and_credit": "The use of lists represents Archer and Laudone’s one-line permutations with their stated labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths zero, one and two have no strictly increasing triple, so every permutation of those lengths avoids both patterns.",
+      "clause": "classical-pattern-avoidance",
+      "conclusion": "Negating existence of one order-matching triple gives the classical avoidance predicate in the paper.",
+      "definitions": "For pattern 231 the third entry is smallest and the second largest. For pattern 312 the second is smallest and the first largest.",
+      "dependencies": "The strict comparisons come from the order comparison in Section Two specialized to the two three-entry patterns.",
+      "hypotheses": "Every search index comes from the word length, so defaulted lookup does not enter any comparison for an admitted triple.",
+      "nonvacuity": "For either pattern the corresponding literal word contains that pattern, and the increasing word avoids it.",
+      "quantifiers": "The three nested searches allow every strictly increasing triple of valid positions in the starting permutation.",
+      "scope_and_credit": "The pattern comparison is Archer and Laudone’s definition of classical avoidance on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton cycle contributes its root with an empty remainder. The empty permutation has no roots and maps to itself.",
+      "clause": "fundamental-bijection",
+      "conclusion": "A root passes the strict comparison exactly when it is the largest element of its cycle, so each cycle is emitted once in the required order.",
+      "definitions": "One-line lookup follows the image of a label. Successive images before the first return list the other labels of that cycle.",
+      "dependencies": "The implementation uses the canonical cycle notation and deletion of parentheses specified in Section Two on page two.",
+      "hypotheses": "For a permutation of the specified labels, every successor is again a label and a cycle returns within the word length.",
+      "nonvacuity": "Every nonempty cycle contains a unique maximum, and the cycles together contribute every label exactly once.",
+      "quantifiers": "For each admissible permutation the construction considers every label as a possible cycle root in increasing order.",
+      "scope_and_credit": "The construction is the forward fundamental bijection used by Archer and Laudone to define their fixedness counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero steps returns the initial input. The first step gives the first successor and the cycle traversal begins with that step.",
+      "clause": "iteration-semantics",
+      "conclusion": "The zero and successor equations identify the recursion with repeated application by induction on the step count.",
+      "definitions": "The initial value is the input and each successor stage applies the supplied function once to the previous value.",
+      "dependencies": "Nat.rec supplies the computation rules for the two call sites that the old CI reported as unresolved identifiers.",
+      "hypotheses": "Cycle traversal applies the recursion to the label successor. The coefficient filter applies it to the fundamental bijection on words.",
+      "nonvacuity": "Both call sites supply functions from the relevant type to itself and valid initial inputs from the enumeration.",
+      "quantifiers": "The local recursion is generic in the underlying type and runs for each natural iteration count passed by either call site.",
+      "scope_and_credit": "Page fifteen specifies iteration of the bijection. The local recursion implements this operation for the replacement target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty permutation is fixed at every iterate. For a finite orbit the least period divides any return time.",
+      "clause": "iterated-fixedness",
+      "conclusion": "Equality after the prescribed steps admits exactly the permutations fixed by that group action, including every shorter period dividing the step count.",
+      "definitions": "Iteration uses the fundamental bijection and list equality identifies equal permutations in their one-line form.",
+      "dependencies": "The fixedness convention is stated in the opening of Section Five. The separate avoidance definition is on page two.",
+      "hypotheses": "The Boolean conjunction tests the avoidance predicate on the input word and tests return to that same input after the prescribed number of steps.",
+      "nonvacuity": "The increasing permutation is a fixed point of the bijection and avoids both patterns at every length.",
+      "quantifiers": "The test is applied separately at each length to each candidate permutation for the given pattern and iterate.",
+      "scope_and_credit": "The full coefficient filter is for the fixed-point enumeration defined by Archer and Laudone in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has coefficient one. Degrees one and two have vacuous avoidance and remain subject to the return test.",
+      "clause": "ordinary-generating-series",
+      "conclusion": "The resulting series equals the ordinary generating function defined in the paper, with the permutation count as its coefficient.",
+      "definitions": "The length of the filtered list of permutations is coerced to a rational and used directly as the coefficient in that degree.",
+      "dependencies": "Page fifteen defines the series from the cardinalities of the fixed-avoider sets and explicitly starts the sum at zero.",
+      "hypotheses": "The filter uses both admissibility conditions and the power-series constructor supplies the ordinary length grading.",
+      "nonvacuity": "Every nonnegative degree contributes a finite count because it is computed from a finite list of permutations.",
+      "quantifiers": "For each allowed pattern and iterate the coefficient constructor supplies one coefficient for every nonnegative degree.",
+      "scope_and_credit": "The source series is Archer and Laudone’s fixed-avoider series for the two patterns specified in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the count is one and the equality forces the numerator constant to equal the nonzero denominator constant.",
+      "clause": "rationality",
+      "conclusion": "The Lean equality is the denominator times the enumerating series equal to the numerator in rational formal power series.",
+      "definitions": "Polynomials are included as series through their coefficient sequences. The denominator constant is required to be nonzero.",
+      "dependencies": "The opening assertion on page nineteen is rationality. The formal-series encoding uses polynomials over the rationals and the unit criterion.",
+      "hypotheses": "The denominator condition makes its series a unit at zero, so the cross-multiplied equality represents a rational power series.",
+      "nonvacuity": "A zero denominator cannot witness the assertion. Rationality at zero is expressed by a denominator invertible in the series ring.",
+      "quantifiers": "After the pattern and iterate have been fixed, the conclusion existentially quantifies a numerator and a denominator over the rationals.",
+      "scope_and_credit": "This clause gives the general assertion of Conjecture 5.6. Its three subsequent exact identities specify separate targets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1783209b9d5d6beae17f2873923c22b1a0f14a0976caada7e61c35b4504851f",
+  "repository": "lean4human/L4H-20261211-015631-9823-ArcherLaudoneRationalFixedAvoiderGeneratingFunctions",
+  "reviewer_operation": "site-review-apTI-CyNY9IEEm_ASNiCyjkyChCX_AKe3dOyUW_j3Hk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page nineteen setup and opening assertion together determine both patterns and every iterate greater than two. Pages two and fifteen supply the permutation domain, pattern test, forward bijection, iterated fixedness and coefficient indexing. The frozen manuscript expresses rationality via a polynomial numerator and a denominator invertible at the origin. The fixed target preserves all of these obligations, including the empty permutation, and leaves the three explicit formulas to their own source questions.",
+  "source_digest": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774",
+  "target_id": "proposition"
+}

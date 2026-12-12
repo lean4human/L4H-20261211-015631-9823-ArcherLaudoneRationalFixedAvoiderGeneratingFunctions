@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，对范围内每个迭代次数，随着排列长度增长，固定且规避给定模式的排列数是否最终满足一个有限阶常系数线性递推。递推可以依赖模式和迭代次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation is unique, avoids each pattern and is fixed by all iterates. The first admissible iterate is three, and a least period dividing the chosen iterate meets the return condition.",
+        "correspondence": {
+          "conclusion": "For each eligible pattern and iterate there is a rational polynomial denominator with nonzero constant term whose product with the enumerating formal series is a rational polynomial.",
+          "correspondence": "The list enumeration, order comparisons, canonical cycle words, finite iteration and equality filter match the source definitions. Coefficients implement the ordinary length grading, and the polynomial product expresses rationality at the origin.",
+          "definitions": "Section Two defines classical pattern avoidance and the fundamental bijection. The opening of Section Five defines return under the iterated action, the fixed-avoider sets, and their ordinary generating series.",
+          "hypotheses": "The separate universal quantifiers cover the two named patterns and all integer iterates greater than two, represented faithfully by natural numbers with the same bound.",
+          "reviewer": "site-review-apTI-CyNY9IEEm_ASNiCyjkyChCX_AKe3dOyUW_j3Hk",
+          "scope": "The proof obligation is the first sentence of Conjecture 5.6 under its immediately preceding bound. The third-, fourth- and fifth-iterate explicit identities are separate original subquestions.",
+          "source_statement": "The paragraph before Conjecture 5.6 sets the iterate bound above two. The first sentence of the conjecture asks for rationality for each of the two patterns."
+        },
+        "dependencies": "The target imports Mathlib and defines iteration, the bijection, avoidance and the enumeration locally. The paper definitions appear on pages two and fifteen and the original question on page nineteen.",
+        "domains": "Permutations at length n use distinct labels from one through n. The nonnegative length grades a formal power series over the rationals. The numerator and denominator are rational polynomials.",
+        "evidence": {
+          "audit_sha256": "68b38e6d506bf5b3ac910d3878e562972a05667d6262d76cd4d6b235030abdaa",
+          "owner_pull_request": 2,
+          "proposal_sha256": "d1783209b9d5d6beae17f2873923c22b1a0f14a0976caada7e61c35b4504851f"
+        },
+        "nonvacuity": "The two pattern literals meet the pattern hypothesis, and every integer from three onward meets the iterate hypothesis. The identity permutation contributes to each coefficient, and the nonzero constant condition prevents a trivial zero denominator.",
+        "preparer": "site-publication-892f546ca8e4257097079ffc1a5f3b8dd85329ac",
+        "reviewer": "site-review-apTI-CyNY9IEEm_ASNiCyjkyChCX_AKe3dOyUW_j3Hk",
+        "source_sha256": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774",
+        "target_digest": "b3572cbf5a5d37297da702f68bd8fed58a4ae3a59d2d85ef40005b59692508a6"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "892f546ca8e4257097079ffc1a5f3b8dd85329ac",
         "sha256": "c1fe65f4ea32b23ddd75504eada70ee4f807352ede67114ba07dced4144a7774"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3572cbf5a5d37297da702f68bd8fed58a4ae3a59d2d85ef40005b59692508a6"
     }
   }
